@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DolluxeMae | Ultimate Site</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+body {margin:0;background:#ffcce6;font-family:"Courier New";overflow:hidden;cursor:url('https://cur.cursors-4u.net/cursors/cur-2/cur116.cur'),auto;}
+#desktop{width:100vw;height:100vh;position:relative;background:linear-gradient(#ffd6ec,#fff);} 
+.icon{width:80px;text-align:center;position:absolute;color:#d81b60;cursor:pointer;font-size:13px;}
+.window{position:absolute;width:300px;background:white;border:3px solid #ff80ab;border-radius:15px;box-shadow:0 0 20px pink;display:none;}
+.titlebar{background:#ff80ab;color:white;padding:5px;cursor:move;border-radius:12px 12px 0 0;font-family:'Dancing Script';}
+.content{padding:10px;font-size:12px;color:#d81b60;}
+#popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:20px;border:3px solid #ff80ab;border-radius:20px;z-index:999;text-align:center;}
+.heart{position:fixed;bottom:-10px;font-size:20px;animation:floatUp 6s linear infinite;}
+@keyframes floatUp{to{transform:translateY(-100vh);opacity:0;}}
+.sparkle{position:fixed;pointer-events:none;animation:fade 1s forwards;}
+@keyframes fade{to{opacity:0;transform:scale(2);}}
+#counter{position:fixed;bottom:5px;left:5px;font-size:12px;background:white;padding:5px;border:1px solid pink;}
+</style>
+</head>
+
+<body>
+
+<div id="popup">
+<h2>Welcome, lovely 🎀</h2>
+<p>Step into my soft pink world… 💗</p>
+<button onclick="enterSite()">Enter</button>
+</div>
+
+<div id="desktop">
+
+<div class="icon" style="top:50px;left:50px" onclick="openWin('about')">💻<br>About Me</div>
+<div class="icon" style="top:150px;left:50px" onclick="openWin('gallery')">🎀<br>Gallery</div>
+<div class="icon" style="top:250px;left:50px" onclick="openWin('guest')">💌<br>Guestbook</div>
+
+<div class="window" id="about" style="top:100px;left:200px;">
+<div class="titlebar">About Me 🎀</div>
+<div class="content">
+Hi, I’m Orpha 💕<br>
+I love all things pink, cozy aesthetics, and anime.<br>
+This little space is my digital diary, where I share things I love ✨
+</div>
+</div>
+
+<div class="window" id="gallery" style="top:150px;left:300px;">
+<div class="titlebar">Gallery 🎀</div>
+<div class="content">
+Welcome to my little collection 🎀<br>
+Cute things, soft vibes, and everything that makes me happy 💗
+</div>
+</div>
+
+<div class="window" id="guest" style="top:200px;left:400px;">
+<div class="titlebar">Guestbook 💌</div>
+<div class="content">
+<input id="name" placeholder="Your name 💕"><br>
+<input id="msg" placeholder="Leave a cute message… 💌"><br>
+<button onclick="addMsg()">Post</button>
+<div id="messages"></div>
+</div>
+</div>
+
+</div>
+
+<div id="counter">visitors ♡: <span id="count">0</span></div>
+
+<div style="position:fixed;bottom:10px;right:10px;background:white;padding:8px;border:2px solid #ff80ab;border-radius:10px;font-size:12px;">
+🎵 Now playing: soft coquette vibes
+<audio controls autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+</div>
+
+<script>
+function enterSite(){document.getElementById('popup').style.display='none';}
+function openWin(id){document.getElementById(id).style.display='block';}
+
+let bars=document.querySelectorAll('.titlebar');
+bars.forEach(bar=>{
+bar.onmousedown=function(e){
+let win=bar.parentElement;
+let shiftX=e.clientX-win.offsetLeft;
+let shiftY=e.clientY-win.offsetTop;
+function move(e){win.style.left=e.pageX-shiftX+'px';win.style.top=e.pageY-shiftY+'px';}
+document.addEventListener('mousemove',move);
+bar.onmouseup=function(){document.removeEventListener('mousemove',move);};
+};
+});
+
+setInterval(()=>{let h=document.createElement('div');h.className='heart';h.innerHTML='💗';h.style.left=Math.random()*100+'vw';document.body.appendChild(h);setTimeout(()=>h.remove(),6000);},500);
+
+document.addEventListener('mousemove',e=>{let s=document.createElement('div');s.className='sparkle';s.innerHTML='✨';s.style.left=e.pageX+'px';s.style.top=e.pageY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1000);});
+
+let count=localStorage.getItem('visits')||0;count++;localStorage.setItem('visits',count);document.getElementById('count').innerText=count;
+
+function addMsg(){
+let name=document.getElementById('name').value;
+let msg=document.getElementById('msg').value;
+let div=document.createElement('p');
+div.innerHTML="<b>"+name+":</b> "+msg;
+document.getElementById('messages').appendChild(div);
+}
+</script>
+
+</body>
+</html>
